@@ -1,5 +1,5 @@
 """Permissions for workshop, depot and assurance operations."""
-from domain import assurance, catalogue, containment, inventory, machine, picking
+from domain import assurance, catalogue, containment, inventory, machine, picking, van
 
 ADMIN = {"admin"}
 STAFF = {"admin", "operator"}
@@ -31,10 +31,12 @@ OPERATIONS = {
     "hold-pack": (picking.reserve, STAFF),
     "collect-pack": (picking.collect, STAFF),
     "shortlist-history": (picking.history, STAFF),
+    "plan-van": (van.plan, STAFF),
+    "load-van": (van.load, STAFF),
 }
 
 NO_REPLAY = {
     "machine-card", "bulletin-report", "pack-card", "quality-history", "scan-report",
     "shelf-card", "ticket-card", "recommend-pack", "shortlist-history", "hold-pack",
-    "field-advisory", "recall-impact",
+    "field-advisory", "recall-impact", "plan-van", "load-van",
 }
